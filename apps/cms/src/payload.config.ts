@@ -1,9 +1,9 @@
 import { buildConfig } from "payload/config";
 import path from "path";
 // import Examples from './collections/Examples';
-import Users from "./collections/Users";
+import Users from "./users/user.config";
 import Artists from "./artists/artist.config";
-import Pages from "./collections/pages/page.config";
+import Pages from "./pages/page.config";
 
 export default buildConfig({
   serverURL: "http://localhost:5001",
