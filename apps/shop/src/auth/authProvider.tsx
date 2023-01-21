@@ -2,6 +2,7 @@ import React, {
   createContext,
   ReactNode,
   useCallback,
+  useContext,
   useEffect,
   useState,
 } from "react";
@@ -92,3 +93,7 @@ export const AuthProvider = ({ children }: Props) => {
     </Context.Provider>
   );
 };
+
+type UseAuth<T = User> = () => AuthContext;
+
+export const useAuth: UseAuth = () => useContext(Context);
