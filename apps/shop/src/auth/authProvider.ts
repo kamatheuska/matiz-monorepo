@@ -1,8 +1,20 @@
-import React, { createContext, ReactNode, useCallback, useState } from "react";
+import React, {
+  createContext,
+  ReactNode,
+  useCallback,
+  useEffect,
+  useState,
+} from "react";
 
 interface User {
   name: string;
 }
+type AuthContext = {
+  user: User | null;
+};
+
+type Logout = () => Promise<void>;
+const Context = createContext({} as AuthContext);
 
 type Login = (args: { email: string; password: string }) => Promise<void>;
 
@@ -31,6 +43,21 @@ export const AuthProvider = ({ children }: Props) => {
       setUser(json.user);
     } else {
       throw new Error("Invalid Login");
+    }
+  }, []);
+
+  const logout = useCallback<Logout>(async () => {
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_CMS_URL}/api/users/logout`,
+      {
+        method: "POST",
+        credentials: "include",
+      }
+    );
+    if (res.ok) {
+      setUser(null);
+    } else {
+      throw new Error("Error on logout");
     }
   }, []);
 };
