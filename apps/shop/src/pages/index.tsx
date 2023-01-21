@@ -12,23 +12,26 @@ const hasResponseErrors = (errors: unknown) =>
 
 export const getStaticProps: GetStaticProps = async () => {
   try {
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_CMS_URL}/api/globals/Homepage`,
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_CMS_URL}/api/pages`,
       {
         credentials: "include",
+        headers: {
+          Authorization: `pages API-Key ${process.env.CMS_API_KEY}`,
+        },
       }
     );
-    const response = await res.json();
+    const data = await response.json();
 
-    if (!response) {
-      throw new Error("Empty response");
+    if (!data) {
+      throw new Error("Empty data");
     }
 
-    if (hasResponseErrors(response.errors)) {
-      console.error(response.errors);
+    if (hasResponseErrors(data.errors)) {
+      console.error(data.errors);
       return {
         props: {
-          errors: response.errors,
+          errors: data.errors,
         },
       };
     }
