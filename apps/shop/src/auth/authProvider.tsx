@@ -77,7 +77,7 @@ export const AuthProvider = ({ children }: Props) => {
       setUser(result.user || null);
     };
 
-    fetchMe();
+    // fetchMe();
   }, []);
 
   return (
