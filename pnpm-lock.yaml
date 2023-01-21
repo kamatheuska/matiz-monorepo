@@ -16,6 +16,7 @@ importers:
       next: 13.1.4
       react: 18.2.0
       react-dom: 18.2.0
+      shared-ui: workspace:*
       typescript: 4.9.4
     dependencies:
       '@next/font': 13.1.4
@@ -27,6 +28,7 @@ importers:
       next: 13.1.4_biqbaboplfbrettd7655fr4n2y
       react: 18.2.0
       react-dom: 18.2.0_react@18.2.0
+      shared-ui: link:../../packages/shared-ui
       typescript: 4.9.4
 
   packages/shared-ui:
