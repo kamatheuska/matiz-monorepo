@@ -10,7 +10,10 @@ interface User {
   name: string;
 }
 type AuthContext = {
-  user: User | null;
+  user?: User | null;
+  setUser: (user: User | null) => void;
+  login: Login;
+  logout: Logout;
 };
 
 type Logout = () => Promise<void>;
@@ -60,4 +63,32 @@ export const AuthProvider = ({ children }: Props) => {
       throw new Error("Error on logout");
     }
   }, []);
+
+  useEffect(() => {
+    const fetchMe = async () => {
+      const result = await fetch(
+        `${process.env.NEXT_PUBLIC_CMS_URL}/api/users/me`,
+        {
+          credentials: "include",
+        }
+      ).then((res) => res.json());
+
+      setUser(result.user || null);
+    };
+
+    fetchMe();
+  }, []);
+
+  return (
+    <Context.Provider
+      value={{
+        user,
+        setUser,
+        login,
+        logout,
+      }}
+    >
+      {children}
+    </Context.Provider>
+  );
 };
