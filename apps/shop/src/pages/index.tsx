@@ -12,7 +12,9 @@ const hasResponseErrors = (errors: unknown) =>
 
 export const getStaticProps: GetStaticProps = async () => {
   try {
-    const res = await fetch("http://localhost:5001/api/globals/Homepage");
+    const res = await fetch("http://localhost:5001/api/globals/Homepage", {
+      credentials: "include",
+    });
     const response = await res.json();
 
     if (!response) {
