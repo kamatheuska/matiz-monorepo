@@ -1,7 +1,7 @@
 import { CollectionConfig } from "payload/types";
 
 const Pages: CollectionConfig = {
-  slug: "page",
+  slug: "pages",
   auth: {
     useAPIKey: true,
   },
