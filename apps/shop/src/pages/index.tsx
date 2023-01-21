@@ -1,14 +1,15 @@
 import Head from "next/head";
-import Image from "next/image";
 import { Inter } from "@next/font/google";
 import styles from "@/styles/Home.module.css";
-import { Button } from "shared-ui";
 import { GetStaticProps } from "next";
 
 const inter = Inter({ subsets: ["latin"] });
 
 const hasResponseErrors = (errors: unknown) =>
   Array.isArray(errors) && errors.length !== 0;
+
+const isDataEmpty = (data: any) =>
+  !Array.isArray(data.docs) || data.docs.length === 0;
 
 export const getStaticProps: GetStaticProps = async () => {
   try {
@@ -23,7 +24,7 @@ export const getStaticProps: GetStaticProps = async () => {
     );
     const data = await response.json();
 
-    if (!data) {
+    if (!data || isDataEmpty(data)) {
       throw new Error("Empty data");
     }
 
@@ -36,10 +37,10 @@ export const getStaticProps: GetStaticProps = async () => {
       };
     }
 
-    const homepage = response.homepage;
+    const pages = data.docs;
     return {
       props: {
-        homepage,
+        pages,
       },
     };
   } catch (error) {
@@ -52,17 +53,20 @@ export const getStaticProps: GetStaticProps = async () => {
     };
   }
 };
-interface HomepageData {
+
+interface Page {
   banner_text: string;
 }
+
 type Props = {
-  homepage: HomepageData;
+  pages: Page[];
   hasError: boolean;
   errors: any[];
 };
 
-export default function Home({ homepage, hasError, errors }: Props) {
+export default function Home({ pages, hasError, errors }: Props) {
   const hasErrors = () => hasError || hasResponseErrors(errors);
+  const page = pages[0];
   return (
     <>
       <Head>
@@ -74,9 +78,7 @@ export default function Home({ homepage, hasError, errors }: Props) {
       <main className={styles.main}>
         {hasErrors() && <div>An Error ocurred</div>}
 
-        {!hasErrors() && (
-          <p>{homepage ? homepage.banner_text : "No Banner Text"}</p>
-        )}
+        {!hasErrors() && <p>{page ? page.banner_text : "No Banner Text"}</p>}
       </main>
     </>
   );
