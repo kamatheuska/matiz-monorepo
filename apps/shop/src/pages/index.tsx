@@ -12,9 +12,12 @@ const hasResponseErrors = (errors: unknown) =>
 
 export const getStaticProps: GetStaticProps = async () => {
   try {
-    const res = await fetch("http://localhost:5001/api/globals/Homepage", {
-      credentials: "include",
-    });
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_CMS_URL}/api/globals/Homepage`,
+      {
+        credentials: "include",
+      }
+    );
     const response = await res.json();
 
     if (!response) {
