@@ -7,10 +7,28 @@ import { GetStaticProps } from "next";
 
 const inter = Inter({ subsets: ["latin"] });
 
+const hasResponseErrors = (errors: unknown) =>
+  Array.isArray(errors) && errors.length !== 0;
+
 export const getStaticProps: GetStaticProps = async () => {
   try {
-    const res = await fetch("https://localhost:5001");
-    const homepage = await res.json();
+    const res = await fetch("http://localhost:5001/api/globals/Homepage");
+    const response = await res.json();
+
+    if (!response) {
+      throw new Error("Empty response");
+    }
+
+    if (hasResponseErrors(response.errors)) {
+      console.error(response.errors);
+      return {
+        props: {
+          errors: response.errors,
+        },
+      };
+    }
+
+    const homepage = response.homepage;
     return {
       props: {
         homepage,
@@ -31,10 +49,12 @@ interface HomepageData {
 }
 type Props = {
   homepage: HomepageData;
-  error: boolean;
+  hasError: boolean;
+  errors: any[];
 };
 
-export default function Home({ homepage, error }: Props) {
+export default function Home({ homepage, hasError, errors }: Props) {
+  const hasErrors = () => hasError || hasResponseErrors(errors);
   return (
     <>
       <Head>
@@ -44,9 +64,11 @@ export default function Home({ homepage, error }: Props) {
         <link rel="icon" href="/favicon.ico" />
       </Head>
       <main className={styles.main}>
-        {error && <div>An Error ocurred</div>}
+        {hasErrors() && <div>An Error ocurred</div>}
 
-        {!error && <p>{homepage ? homepage.banner_text : "No Banner Text"}</p>}
+        {!hasErrors() && (
+          <p>{homepage ? homepage.banner_text : "No Banner Text"}</p>
+        )}
       </main>
     </>
   );
