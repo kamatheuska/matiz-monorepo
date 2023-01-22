@@ -1,0 +1,28 @@
+# Exclude everything and treat dockerignore as dockerinclude
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+
+# CMS Files
+!apps/cms/src
+!apps/cms/.npmrc
+!apps/cms/.gitignore
+!apps/cms/nodemon.json
+!apps/cms/package.json
+!apps/cms/tsconfig.json
+
+# Shop files
+!apps/shop/public
+!apps/shop/src
+!apps/shop/.eslintrc.json
+!apps/shop/.gitignore
+!apps/shop/next.config.json
+!apps/shop/package.json
+!apps/shop/tsconfig.json
+
+# Shared UI files
+!packages/shared-ui/Button.tsx
+!packages/shared-ui/index.tsx
+!packages/shared-ui/package.json
+!packages/shared-ui/tsconfig.json

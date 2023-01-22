@@ -1,0 +1,35 @@
+steps:
+  # CMS
+  # [CMS] build the container image
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      [
+        "build",
+        "-f",
+        "docker/Dockerfile.node",
+        "--build-arg",
+        "APP=cms",
+        "--build-arg",
+        "FOLDER=apps/cms",
+        "-t",
+        "gcr.io/$PROJECT_ID/cms",
+        ".",
+      ]
+    # [CMS] push the container image
+  - name: "gcr.io/cloud-builders/docker"
+    args: ["push", "gcr.io/$PROJECT_ID/cms"]
+    # [CMS] deploy container to Cloud Run
+  - name: "gcr.io/cloud-builders/gcloud"
+    args:
+      [
+        "run",
+        "deploy",
+        "cms",
+        "--image",
+        "gcr.io/$PROJECT_ID/cms",
+        "--region",
+        "europe-west1",
+        "--platform",
+        "managed",
+        "--allow-unauthenticated",
+      ]
