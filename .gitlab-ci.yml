@@ -1,2 +1,10 @@
-test:
-  script: echo "hello world 2"
+stages:
+  - deploy
+
+deploy:
+  stage: deploy
+  image:
+    name: amazon/aws-cli:2.9.17
+    entrypoint: [""]
+  script:
+    - aws --version
