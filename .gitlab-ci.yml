@@ -5,7 +5,7 @@ deploy_prod:
   stage: deploy
   image: google/cloud-sdk:alpine
   only:
-    - master
+    - main
   script:
     - echo $GCP_CLOUD_BUILD_SERVICE_KEY > /tmp/gcloud-service-key.json
     - gcloud auth activate-service-account --key-file /tmp/gcloud-service-key.json
