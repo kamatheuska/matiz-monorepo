@@ -32,9 +32,8 @@ steps:
         "--platform",
         "managed",
         "--set-env-vars",
-        "MONGODB_URI=$MONGODB_URI"
+        "MONGODB_URI=$MONGODB_URI",
         "--set-env-vars",
-        "PAYLOAD_SECRET=$PAYLOAD_SECRET"
-        "--set"
+        "PAYLOAD_SECRET=$PAYLOAD_SECRET",
         "--allow-unauthenticated",
       ]
