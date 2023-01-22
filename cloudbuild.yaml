@@ -32,7 +32,7 @@ steps:
         "--region",
         "europe-west1",
         "--set-secrets",
-        "ENV=MONGODB_URI:1,ENV=PAYLOAD_SECRET:2",
+        "MONGODB_URI=MONGODB_URI:1,PAYLOAD_SECRET=PAYLOAD_SECRET:2",
         "--platform",
         "managed",
         "--allow-unauthenticated",
