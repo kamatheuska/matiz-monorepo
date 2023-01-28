@@ -2,6 +2,9 @@ import Head from "next/head";
 import { Inter } from "@next/font/google";
 import styles from "@/styles/Home.module.css";
 import { GetStaticProps } from "next";
+import debug from "debug";
+
+const d = debug("matiz:shop");
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -13,15 +16,16 @@ const isDataEmpty = (data: any) =>
 
 export const getStaticProps: GetStaticProps = async () => {
   try {
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_CMS_URL}/api/pages`,
-      {
-        credentials: "include",
-        headers: {
-          Authorization: `pages API-Key ${process.env.CMS_API_KEY}`,
-        },
-      }
-    );
+    const url = `${process.env.NEXT_PUBLIC_CMS_URL}/api/pages`;
+    const initOptions: RequestInit = {
+      credentials: "include",
+      headers: {
+        Authorization: `pages API-Key ${process.env.CMS_API_KEY}`,
+      },
+    };
+    d("Fetch URL %s", url);
+    d("Fetch RequestInit %O", initOptions);
+    const response = await fetch(url, initOptions);
     const data = await response.json();
 
     if (!data || isDataEmpty(data)) {
