@@ -48,7 +48,7 @@ export const getStaticProps: GetStaticProps = async () => {
 
     return {
       props: {
-        error: true,
+        hasError: true,
       },
     };
   }
@@ -66,6 +66,19 @@ type Props = {
 
 export default function Home({ pages, hasError, errors }: Props) {
   const hasErrors = () => hasError || hasResponseErrors(errors);
+
+  if (hasErrors()) {
+    return (
+      <>
+        <div>Oops...</div>
+      </>
+    );
+  }
+
+  if (!pages) {
+    return <div>No pages :()</div>;
+  }
+
   const page = pages[0];
   return (
     <>
